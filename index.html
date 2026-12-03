@@ -56,7 +56,7 @@ h1 small{display:block;font:600 calc(var(--u)*4)/1.2 'Baloo 2',sans-serif;color:
 .btn:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
 .b1{background:#c4525f;color:#fff}
 .b2{background:var(--menta);color:#35614a;border-color:var(--verde)}
-.b3{background:#fff;color:#a8434f;border-color:var(--rosa)}
+
 
 .capa{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:calc(var(--u)*6);background:linear-gradient(170deg,#fbdcdc,#fdf3ea 55%,#d8ede0);
@@ -68,15 +68,6 @@ h1 small{display:block;font:600 calc(var(--u)*4)/1.2 'Baloo 2',sans-serif;color:
 @keyframes pulsar{50%{transform:scale(1.07)}}
 .aberto .capa{transform:translateY(-101%);visibility:hidden}
 
-dialog{margin:auto;width:min(88vw,360px);border:0;border-radius:24px;padding:28px 24px;
-  background:var(--creme);color:var(--texto);text-align:center}
-dialog[open]{animation:surgir2 .35s ease}
-@keyframes surgir2{from{opacity:0;transform:scale(.9)}}
-dialog::backdrop{background:#4a33338c}
-dialog h2{font:400 2.4rem Chewy,'Comic Sans MS',cursive;color:var(--melancia)}
-dialog ul{list-style:none;margin:16px 0;line-height:2.1;font-weight:600}
-dialog p{font-size:.9rem;margin-bottom:16px}
-dialog .btn{font-size:1rem;padding:12px}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
@@ -102,12 +93,11 @@ h1 small{font-family:'Baloo 2',sans-serif;text-shadow:none}
 .local{font-weight:700;line-height:1.3}
 .contagem{background:#fff;color:#43734d}
 .btn{border:3px solid #46332f;box-shadow:0 4px 0 #46332f;padding:calc(var(--u)*2.2) 0}
-.b1{background:#c64a51;color:#fff}.b2{background:#43734d;color:#fff;border-color:#46332f}.b3{background:#e2954e;color:#46332f;border-color:#46332f}
+.b1{background:#c64a51;color:#fff}.b2{background:#43734d;color:#fff;border-color:#46332f}
 .capa{background:radial-gradient(#46332f 0 0) 0 0/0 0,radial-gradient(ellipse 7px 11px,#46332f 90%,transparent) 0 0/70px 70px,#da6b70;border:calc(var(--u)*5) solid #5a9460}
 .capa span{color:#fff;text-shadow:0 4px 0 #46332f;line-height:1.1}
 .capa em{border:3px solid #46332f}
 .neve i{opacity:1;width:auto;height:auto;font-style:normal}
-dialog{border:5px solid #5a9460}
 .data{display:block;text-transform:none;letter-spacing:0;line-height:1.35;padding:calc(var(--u)*1.8) calc(var(--u)*6)}
 .data strong{display:block;font-size:calc(var(--u)*4.8)}
 .data span{font-size:calc(var(--u)*4.4);color:#a83b43}
@@ -161,7 +151,6 @@ h1 small{display:none}
          href="https://wa.me/5585998693337?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20evento!">✓ Confirmar presença</a>
       <a class="btn b2" target="_blank" rel="noopener"
          href="https://www.google.com/maps/search/?api=1&query=Rua%20Francisco%20Fernandes%20de%20Fran%C3%A7a%2C%2035%2C%20Mossor%C3%B3%20-%20RN">📍 Ver localização</a>
-      <button class="btn b3" type="button" id="abrirPresentes">🎁 Sugestão de presente</button>
     </nav>
   </div>
 
@@ -170,19 +159,6 @@ h1 small{display:none}
     <em>🍉 Toque para abrir</em>
   </button>
 </main>
-
-<dialog id="presentes" aria-labelledby="tituloPresentes">
-  <h2 id="tituloPresentes">Mimos para Helena</h2>
-  <!-- EDITE a lista de presentes aqui -->
-  <ul>
-    <li>🧸 Brinquedos para a idade</li>
-    <li>📚 Livrinhos de pano ou banho</li>
-    <li>👗 Roupinhas</li>
-    <li>🧷 Fraldas</li>
-  </ul>
-  <p>O melhor presente é ter você com a gente. 💕</p>
-  <form method="dialog"><button class="btn b1">Fechar</button></form>
-</dialog>
 
 <script>
 // Para usar uma foto da Helena: coloque o arquivo na mesma pasta e escreva o nome, ex.: "helena.jpg"
@@ -200,9 +176,6 @@ document.getElementById("capa").addEventListener("click", () => {
   document.getElementById("conteudo").inert = false;
 });
 
-const modal = document.getElementById("presentes");
-document.getElementById("abrirPresentes").addEventListener("click", () => modal.showModal());
-modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
 
 function contar() {
   const falta = new Date("2026-12-13T12:00:00-03:00") - Date.now();
